@@ -1,0 +1,100 @@
+body {
+  font-family: 'Kanit', sans-serif;
+  margin: 0;
+  padding: 0; /*20*/
+}
+
+html, body {
+  height: 100%;
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+#map {
+  width: 100%;
+  height: 350px;      /* จะเปลี่ยนเป็น 400px ก็ได้ตามชอบ */
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  margin: 16px 0;
+}
+
+#result-section {
+  display: block;
+}
+
+header {
+  background-color: #004AAD; /* น้ำเงิน */
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+.input-box {
+  margin-bottom: 20px;
+}
+
+.analysis-box {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: #f0f0f0;
+}
+
+.danger-zone {
+  margin-top: 20px;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+#obstacle-images {
+  padding: 20px;
+}
+
+#image-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.obstacle-item {
+  text-align: center;
+  width: 95vw;
+  max-width: 1000px; 
+}
+
+.obstacle-image {
+  width: 100%;
+  max-width: 95vw;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: block;         /* ✅ ให้ขยายเต็ม container */
+  margin: 0 auto;    /* ✅ จัดภาพให้อยู่ตรงกลาง */
+}
+
+.obstacle-description {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+footer {
+  background-color: #004AAD; /* น้ำเงิน */
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}

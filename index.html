@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>ไปได้ไหม?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- LINE LIFF SDK (ยังไม่ได้ใช้จริง แต่ใส่ไว้ได้เลย) -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+  <!-- Google Maps JS (เดี๋ยวค่อยเปลี่ยนเป็น key ของเธอ) -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCkfH36HX5p8SoBjsLr-EeD4nu6BCSLurE&libraries=places&callback=initMap">
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- หัวเว็บแบบในสไลด์ -->
+    <header class="app-header">
+      <h1>ไปได้ไหม?</h1>
+      <div id="user-info"></div>
+    </header>
+
+    <!-- หน้าแรก: ฟอร์มค้นหาเส้นทาง -->
+    <section id="search-section">
+      <h2>ค้นหาเส้นทางที่ปลอดภัยสำหรับผู้ใช้รถเข็น</h2>
+      <input id="origin" type="text" placeholder="ต้นทาง" />
+      <input id="destination" type="text" placeholder="ปลายทาง" />
+      <button id="analyze-btn" onclick="calculateRoute()">วิเคราะห์เส้นทาง</button>
+    </section>
+
+    <!-- หน้าแสดงผล: แผนที่ + การวิเคราะห์ + ความคิดเห็น -->
+    <section id="result-section">
+      <div id="map"></div>
+
+      <div id="analysis-box">
+        <h3>ผลการวิเคราะห์เส้นทาง</h3>
+        <div id="analysis"></div>
+      </div>
+
+      <section id="obstacle-images" style="display:none;">
+        <h3>ภาพอุปสรรคจาก AI</h3>
+        <div id="image-gallery"></div>
+      </section>
+
+      <section id="feedback-section">
+        <h3>แสดงความคิดเห็นเกี่ยวกับเส้นทางนี้</h3>
+        <form id="feedbackForm">
+          <label>ให้คะแนน:</label>
+          <select id="rating">
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+          </select>
+          <br />
+          <label>ความคิดเห็น:</label>
+          <textarea id="comment" rows="3"></textarea>
+          <button type="submit">ส่งความคิดเห็น</button>
+        </form>
+        <div id="feedback-list"></div>
+      </section>
+
+      <button id="send-to-line-btn" onclick="sendSummaryToLine()">
+        ส่งสรุปไปที่แชท LINE
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
